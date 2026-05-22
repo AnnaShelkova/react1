@@ -36,3 +36,91 @@
     transform: rotate(360deg);
   }
 }
+/* Lab1 */
+.tasks-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+.task {
+  background-color: white;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.date-display {
+  font-size: 1.8rem;
+  font-weight: bold;
+  text-align: center;
+  padding: 20px;
+  background-color: #e9f5fe;
+  border-radius: 8px;
+}
+.stocks-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.stocks-table th, .stocks-table td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: left;
+}
+.stocks-table th {
+  background-color: #4CAF50;
+  color: white;
+}
+.positive-change { color: green; font-weight: bold; }
+.negative-change { color: red; font-weight: bold; }
+.chessboard-container {
+  display: flex;
+  justify-content: center;
+}
+.notation-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  width: 30px;
+  margin-right: 5px;
+}
+.notation-number {
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+.board-with-bottom-notation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.chessboard {
+  border: 2px solid #333;
+  display: inline-block;
+}
+.board-row {
+  display: flex;
+}
+.cell {
+  width: 50px;
+  height: 50px;
+}
+.cell.white { background-color: #f0d9b5; }
+.cell.black { background-color: #b58863; }
+.notation-bottom {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  margin-top: 5px;
+}
+.notation-letter {
+  width: 50px;
+  text-align: center;
+  font-weight: bold;
+}
+@media (max-width: 600px) {
+  .cell { width: 35px; height: 35px; }
+  .notation-letter { width: 35px; }
+  .notation-number { height: 35px; }
+}

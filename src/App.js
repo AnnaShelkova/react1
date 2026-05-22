@@ -1,23 +1,16 @@
-import logo from './logo.svg';
+// src/App.js
+import React from 'react';
 import './App.css';
+import TasksComponent from './Lab1';   // ← новая строка
 
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      {/* Если у вас уже есть какой-то контент, он остаётся */}
+      <h1>Лабораторная работа 1</h1>
+      
+      {}
+      <TasksComponent />
     </div>
   );
 }

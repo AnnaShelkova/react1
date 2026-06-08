@@ -1,0 +1,624 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f1f4f9;
+            color: #1e293b;
+            line-height: 1.5;
+            padding: 2rem 1.5rem;
+        }
+
+        /* контейнер для центрирования основного контента */
+        .lab-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            padding: 2rem 2rem 2.5rem;
+        }
+
+        /* шапка (имитация оригинального header, но компактно) */
+        .lab-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e9edf2;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .react-icon {
+            width: 48px;
+            height: 48px;
+            background: #61dafb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 24px;
+            color: #20232a;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        .logo-area h2 {
+            font-weight: 600;
+            font-size: 1.55rem;
+            background: linear-gradient(135deg, #0f172a, #2c3e66);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #2c3e66;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: #0f67b3;
+            text-decoration: underline;
+        }
+
+        /* Заголовки разделов */
+        .intro-title {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(120deg, #0b2b44, #1b4a6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin: 1.2rem 0 1rem;
+        }
+        .section-title {
+            font-size: 1.7rem;
+            font-weight: 600;
+            margin: 1.8rem 0 1rem;
+            padding-left: 0.75rem;
+            border-left: 6px solid #2c7da0;
+            color: #0f2c3f;
+        }
+        .task-desc {
+            background: #f8fafc;
+            padding: 0.8rem 1.2rem;
+            border-radius: 1rem;
+            margin: 1rem 0;
+            color: #2c3e50;
+            border: 1px solid #e2e8f0;
+        }
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 1rem;
+            overflow-x: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            margin: 1rem 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        pre.code-block {
+            white-space: pre-wrap;
+        }
+
+        /* ----- ЗАДАНИЕ 2: ТАБЛИЦА АКЦИЙ ----- */
+        .stocks-table-wrapper {
+            overflow-x: auto;
+            margin: 1.2rem 0;
+            border-radius: 1.2rem;
+            border: 1px solid #e2edf2;
+            background: white;
+        }
+        .stocks-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            min-width: 500px;
+        }
+        .stocks-table th {
+            background: #1e3a5f;
+            color: white;
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+        }
+        .stocks-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #e4e9f0;
+        }
+        .stocks-table tr:last-child td {
+            border-bottom: none;
+        }
+        .positive-change {
+            color: #15803d;
+            font-weight: 600;
+            background-color: #e6f7ec;
+            border-radius: 20px;
+            display: inline-block;
+            padding: 4px 10px;
+        }
+        .negative-change {
+            color: #b91c1c;
+            font-weight: 600;
+            background-color: #ffe6e5;
+            border-radius: 20px;
+            display: inline-block;
+            padding: 4px 10px;
+        }
+        .price-cell {
+            font-weight: 500;
+            font-family: monospace;
+            font-size: 1rem;
+        }
+
+        /* ----- ЗАДАНИЕ 3: ШАХМАТНАЯ ДОСКА + НОТАЦИИ (ТОЛЬКО .black/.white + контейнер) ----- */
+        .chess-container {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0 1rem;
+        }
+        .chessboard {
+            display: inline-block;
+            border: 4px solid #2d2f36;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            background: #ecd9b4; /* фон рамки не влияет на клетки */
+        }
+        /* ряды доски */
+        .board-row {
+            display: flex;
+        }
+        /* клетка по умолчанию - размер */
+        .square {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            font-weight: 600;
+            /* для нотаций внутри клеток (буквы/цифры) не требуется фон, но текстовые подписи идут отдельно */
+        }
+        /* Единственные два класса для цвета (по условию) */
+        .black {
+            background-color: #f00707;
+        }
+        .white {
+            background-color: #eeeed2;
+        }
+        /* нотации: отдельные элементы слева и снизу — они используют flex/grid, но не нарушают правило классов .black/.white */
+        .chess-wrapper {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .board-with-ranks {
+            display: flex;
+        }
+        .ranks-column {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            margin-right: 6px;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #2c3e2f;
+            background: transparent;
+            padding: 4px 0;
+        }
+        .rank-number {
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            font-family: monospace;
+            font-size: 1rem;
+            font-weight: 600;
+            background: #f0efea;
+            border-radius: 8px;
+            margin: 1px 0;
+        }
+        .files-row {
+            display: flex;
+            margin-top: 8px;
+            margin-left: 34px; /* Сдвиг, чтобы совпасть с доской */
+            gap: 0;
+        }
+        .file-letter {
+            width: 60px;
+            text-align: center;
+            font-weight: 600;
+            font-family: monospace;
+            font-size: 1rem;
+            background: #f0efea;
+            padding: 4px 0;
+            border-radius: 6px;
+        }
+
+        /* дополнительное украшение для демо */
+        .footnote {
+            margin-top: 1.8rem;
+            font-size: 0.8rem;
+            color: #546e7a;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 1.5rem;
+        }
+        .abbr {
+            background: #eef2ff;
+            padding: 0.2rem 0.5rem;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        hr {
+            margin: 1.5rem 0;
+            border-color: #e2edf2;
+        }
+        @media (max-width: 700px) {
+            .square { width: 45px; height: 45px; font-size: 20px; }
+            .rank-number { height: 45px; width: 24px; }
+            .file-letter { width: 45px; }
+            .files-row { margin-left: 28px; }
+            .lab-container { padding: 1.5rem; }
+        }
+        @media (max-width: 550px) {
+            .square { width: 35px; height: 35px; }
+            .rank-number { height: 35px; width: 20px; font-size: 0.8rem;}
+            .file-letter { width: 35px; font-size: 0.75rem; }
+            .files-row { margin-left: 22px; }
+        }
+
+        /* Стили для Clock */
+.clock-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  background: #f0f4f8;
+  border-radius: 2rem;
+  padding: 0.75rem 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  font-family: 'JetBrains Mono', monospace;
+}
+.clock-icon {
+  font-size: 1.8rem;
+}
+.clock-time {
+  font-size: 1.6rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  background: #1e2a3a;
+  color: #f0f4f8;
+  padding: 0.2rem 0.8rem;
+  border-radius: 1.5rem;
+}
+.clock-meta {
+  font-size: 0.8rem;
+  color: #4a627a;
+}
+
+/* Стили для JobSelector и JobMenu */
+.job-selector {
+  margin: 1rem 0;
+  font-size: 1rem;
+}
+.job-selector select {
+  margin-left: 0.5rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 0.5rem;
+  border: 1px solid #cbd5e0;
+  background: white;
+  font-size: 1rem;
+}
+.job-menu {
+    background: #fef9e8;
+    padding: 1rem 1.5rem;
+    border-radius: 1rem;
+    margin: 1rem 0;
+    border-left: 5px solid #e67e22;
+}
+.job-menu h4 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    color: #b95b0d;
+}
+.job-menu ul {
+    margin: 0;
+    padding-left: 1.5rem;
+}
+.job-menu li {
+    margin: 0.4rem 0;
+    display: list-item;   /* явно задаём, чтобы не было скрытия */
+    opacity: 1;
+    visibility: visible;
+}
+.job-menu a {
+    text-decoration: none;
+    color: #2c7da0;
+    opacity: 1;           /* убираем прозрачность */
+    display: inline-block; /* или inline, но не none */
+    background: transparent;
+}
+.job-menu a:hover {
+  text-decoration: underline;
+  color: #e67e22;
+}
+.job-menu-placeholder {
+  background: #f0f0f0;
+  padding: 1rem;
+  border-radius: 0.8rem;
+  text-align: center;
+  color: #666;
+}
+.job-section {
+  margin: 2rem 0;
+  border-top: 2px solid #e2e8f0;
+  padding-top: 1rem;
+}
+
+/* Стили для EmailForm */
+.email-form-container {
+    background: #ffffff;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    margin: 1rem 0;
+    border: 1px solid #e2e8f0;
+}
+.email-form-container h3 {
+    margin-top: 0;
+    color: #0f2f3f;
+}
+.form-group {
+    margin-bottom: 1rem;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+.form-group input {
+    width: 100%;
+    max-width: 300px;
+    padding: 0.5rem;
+    border: 1px solid #cbd5e0;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+}
+button[type="submit"] {
+    background: #2c7da0;
+    color: white;
+    border: none;
+    padding: 0.5rem 1.2rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-size: 1rem;
+}
+button[type="submit"]:hover {
+    background: #1f5e7a;
+}
+.message {
+    margin-top: 1rem;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+}
+.message.success {
+    background: #d4edda;
+    color: #155724;
+    border-left: 4px solid #28a745;
+}
+.message.error {
+    background: #f8d7da;
+    color: #721c24;
+    border-left: 4px solid #dc3545;
+}
+
+/* Стили для ProductCatalog */
+.product-catalog {
+    margin: 1rem 0;
+    overflow-x: auto;
+}
+.products-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.products-table th,
+.products-table td {
+    border: 1px solid #e2e8f0;
+    padding: 0.75rem;
+    text-align: left;
+}
+.products-table th {
+    background: #f8fafc;
+    cursor: pointer;
+    user-select: none;
+    font-weight: 600;
+}
+.products-table th:hover {
+    background: #edf2f7;
+}
+.row-low {
+    background-color: #fff3cd !important; /* жёлтый */
+}
+.row-zero {
+    background-color: #f8d7da !important; /* красный */
+}
+.catalog-summary {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    background: #eef2ff;
+    border-radius: 0.8rem;
+    display: flex;
+    gap: 2rem;
+    font-size: 1rem;
+}
+
+/* Стили для ToDoList */
+.todo-container {
+    background: #fff;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border: 1px solid #e2e8f0;
+}
+.todo-form {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+.todo-form input {
+    flex: 1;
+    padding: 0.5rem;
+    border: 1px solid #cbd5e0;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+}
+.todo-form button {
+    background: #2c7da0;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+}
+.filter-buttons {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+.filter-buttons button {
+    background: #e2e8f0;
+    border: none;
+    padding: 0.3rem 0.8rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+}
+.filter-buttons button.active {
+    background: #2c7da0;
+    color: white;
+}
+.todo-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem 0;
+}
+.todo-list li {
+    padding: 0.5rem;
+    border-bottom: 1px solid #edf2f7;
+}
+.todo-list li label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+.todo-list li.completed label {
+    text-decoration: line-through;
+    color: #a0aec0;
+}
+.submit-btn {
+    background: #48bb78;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+}
+.submit-btn:hover {
+    background: #38a169;
+}
+
+/* ContactForm styles */
+.contact-form-container {
+    background: #fff;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border: 1px solid #e2e8f0;
+}
+.contact-form-container .form-group {
+    margin-bottom: 1rem;
+}
+.contact-form-container label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+}
+.contact-form-container input:not([type="radio"]),
+.contact-form-container textarea {
+    width: 100%;
+    max-width: 400px;
+    padding: 0.5rem;
+    border: 1px solid #cbd5e0;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+}
+.contact-form-container input.error,
+.contact-form-container textarea.error {
+    border-color: #dc3545;
+}
+.error-text {
+    color: #dc3545;
+    font-size: 0.85rem;
+    display: block;
+    margin-top: 0.25rem;
+}
+.radio-group {
+    display: flex;
+    gap: 1rem;
+}
+.radio-group label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-weight: normal;
+}
+.contact-table-wrapper {
+    margin-top: 2rem;
+}
+.contact-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 0.8rem;
+    overflow: hidden;
+}
+.contact-table th, .contact-table td {
+    border: 1px solid #e2e8f0;
+    padding: 0.6rem;
+    text-align: left;
+    vertical-align: top;
+}
+.contact-table th {
+    background: #f8fafc;
+}
+.contact-table-placeholder {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: #f9f9f9;
+    text-align: center;
+    border-radius: 0.8rem;
+    color: #666;
+}

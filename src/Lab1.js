@@ -1,7 +1,5 @@
-// src/TasksComponent.js
 import React from 'react';
 
-// Данные для задания 2
 const stocksData = [
   { stock_name: "EFX", company_name: "Equifax Inc", price: 163.55, currency: "USD", change: "+9.03" },
   { stock_name: "IRM", company_name: "Iron Mountain Inc", price: 33.21, currency: "USD", change: "+1.42" },
@@ -9,7 +7,6 @@ const stocksData = [
   { stock_name: "CTL", company_name: "Centurylink Inc", price: 13.79, currency: "USD", change: "-1.37" }
 ];
 
-// Компонент шахматной доски с нотациями
 const Chessboard = () => {
   const rows = 8;
   const cols = 8;
@@ -47,7 +44,6 @@ const Chessboard = () => {
   );
 };
 
-// Главный компонент, объединяющий все задания
 const TasksComponent = () => {
   const today = new Date();
   const formattedDate = today.toLocaleDateString('ru-RU', {
